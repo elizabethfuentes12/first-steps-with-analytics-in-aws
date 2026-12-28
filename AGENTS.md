@@ -17,7 +17,7 @@ cdk deploy     # creates real AWS resources (S3, Lambda, Glue, IAM, EventBridge)
 
 - `cdk.out/` is committed. `cdk synth` rewrites it, so do not include it in a change that is not about the stack.
 - `tests/unit/` is the unmodified CDK template: it imports a module that does not exist, so `pytest` fails at collection. There is no working test suite.
-- `aws-cdk.aws-glue-alpha` is pinned to `2.274.0a0` (alpha packages version separately from `aws-cdk-lib`). `aws_glue_alpha.Database` and `DataFormat` print deprecation warnings on synth; they still work.
+- `aws-cdk.aws-glue-alpha` is pinned to `2.274.0a0` (alpha packages version separately from `aws-cdk-lib`). the glue-alpha constructs print deprecation warnings on synth; they still work.
 - The crawler IAM role name `CrawlerDemoCDK` is hardcoded, so only one copy of the stack fits per account.
 - Lambda handlers use only the stdlib and the runtime's `boto3`.
 
